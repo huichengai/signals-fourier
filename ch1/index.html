@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f5f7fb">
+<title>画图题讲解 · 信号与系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122a48;background:#f5f7fb;font:1rem/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:white;border-bottom:1px solid #dfe4ee}
+.bar,main{width:min(1120px,92%);margin:auto}
+.bar,.brand,.tools,nav a,.row,.seg,section h2{display:flex;align-items:center}
+.bar{height:68px;justify-content:space-between}
+.brand{gap:12px;font-weight:750;font-size:1.16rem;letter-spacing:.04em}
+.brand svg{width:35px;display:block}
+.unit{font-size:.93rem;color:#52647c}
+main{padding:clamp(28px,5vh,58px) 0 50px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(22px,3vw,40px);align-items:start}
+.meta{color:#195ec1;display:flex;align-items:center;gap:.75rem;font-size:.94rem;font-weight:600}
+.meta span+span{font-weight:500;color:#596c84;border-left:1px solid #c1ccdb;padding-left:.75rem;line-height:1.1}
+h1{margin:.28em 0 .76em;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.35;letter-spacing:.01em}
+.player{border-radius:14px;overflow:hidden;position:relative;background:#101a2e;box-shadow:0 4px 20px #172c4a12}
+video{width:100%;aspect-ratio:4/3;display:block;object-fit:contain}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none;touch-action:manipulation}
+button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #3885ed;outline-offset:2px}
+#start{position:absolute;inset:0;background:linear-gradient(#0c244208,#0c24421c);width:100%;height:100%;display:grid;place-items:center}
+#start svg{width:clamp(58px,10vw,78px);filter:drop-shadow(0 4px 12px #0d214840)}
+#start[hidden],[hidden]{display:none!important}
+.tools{font-size:.9rem;display:flex;gap:.3rem;margin:14px 0 0;color:#4c5f78;flex-wrap:wrap}
+.tools button{border-radius:6px;padding:6px 10px;min-height:36px;font-variant-numeric:tabular-nums}
+.tools button[aria-pressed=true]{color:#104fab;background:#dfeaff;font-weight:bold}
+.tools a{margin-left:auto;border-bottom:1px solid #acbcd1;color:#31517b}
+aside{border:1px solid #dce4ed;background:#fff;border-radius:14px;padding:0 19px 17px;box-shadow:0 4px 18px #24396306}
+h2{font-size:1.05rem;line-height:1.5;margin:0;padding:20px 0 12px}
+section+section{border-top:1px solid #e2e8f1;margin-top:19px}
+.seg,nav a{width:100%;gap:12px;font-size:.96rem;padding:13px 10px;border-radius:8px;text-align:left;min-height:46px}
+.seg span:first-child{font-size:.91rem;color:#536982;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.seg.current,.seg.current span:first-child,nav a[aria-current]{color:#155ac0;background:#eaf2ff;font-weight:600}
+.seg.current span:first-child{color:#155ac0}
+nav a[aria-current]{background:none}
+nav a>span{border-radius:50%;background:#edf1f7;font-size:.91rem;flex-shrink:0;display:grid;place-items:center;width:26px;height:26px}
+nav a[aria-current]>span{background:#195ec1;color:white}
+#err{color:#973519}
+@media(hover:hover){.seg:hover,nav a:hover,.tools button:hover{background:#f0f5fc}#start:hover svg{transform:scale(1.04)}}
+@media(max-width:870px){.grid{grid-template-columns:1fr;gap:18px}.bar,main{max-width:680px}.bar{height:57px}.brand{gap:8px;font-size:1.02rem}.brand svg{width:30px}.unit{font-size:.875rem}main{padding-top:20px}.meta{font-size:.87rem;gap:.5rem;flex-wrap:wrap}.meta span+span{padding-left:.5rem}h1{margin:.3em 0 .74em}.tools{gap:1px;margin-top:10px}.tools button{padding:6px 8px}.player{border-radius:10px}aside{padding:0 14px 14px}h2{padding:15px 0 9px}.seg,nav a{padding:12px}.seg{gap:20px}}
+@media(max-width:360px){.tools button{padding:6px 5px}.tools a{font-size:.875rem}.unit{font-size:.83rem}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1459b8"/><path d="M5 18H9L12 11L17 26L21 7L25 22L27 18H31" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>信号与系统</div>
+<div class="unit">第一章 · 信号运算</div>
+</div></header>
+<main>
+<noscript><h1>画图题讲解</h1><p><a href="1.mp4">第 1 题　画出 x(3−2t) 的波形</a></p><p><a href="2.mp4">第 2 题　阶跃函数与分段信号</a></p><p><a href="3.mp4">第 3 题　画出 x(6−2t) 的波形</a></p><style>.grid,.meta{display:none}</style></noscript>
+<div class="meta"><span id="num"></span><span id="length"></span></div>
+<h1 id="title"></h1>
+<div class="grid"><article>
+<div class="player"><video id="movie" playsinline webkit-playsinline controls preload="metadata" aria-label="板书讲解"></video>
+<button type="button" id="start" aria-label="播放讲解"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#113762" fill-opacity=".94"/><path d="M32 25L56 40L32 55Z" fill="white" stroke="white" stroke-linejoin="round" stroke-width="3"/></svg></button></div>
+<div class="tools"><span>倍速</span><button>1×</button><button>1.25×</button><button>1.5×</button><button>2×</button><a id="direct">单独播放</a></div>
+<p id="err" hidden>视频加载失败，请点击“单独播放”试试。</p>
+</article>
+<aside>
+<section><h2>本题步骤</h2><div id="segments"></div></section>
+<section><h2>本章视频讲解</h2><nav id="chapters" aria-label="切换题目"></nav></section>
+</aside></div>
+</main>
+<script>
+const lessons={
+ "1": {
+  "title": "由 x(t) 画出 x(3−2t) 的波形",
+  "short": "画出 x(3−2t) 的波形",
+  "duration": "01:59",
+  "parts": [
+   [
+    0,
+    "读图并找出关键点"
+   ],
+   [
+    22,
+    "列方程求各点的新位置"
+   ],
+   [
+    70,
+    "标出坐标并连线"
+   ]
+  ]
+ },
+ "2": {
+  "title": "用单位阶跃函数画出分段信号",
+  "short": "阶跃函数与分段信号",
+  "duration": "01:08",
+  "parts": [
+   [
+    0,
+    "分析两个阶跃函数之差"
+   ],
+   [
+    17,
+    "画出矩形脉冲"
+   ],
+   [
+    39,
+    "在区间内画出直线 3−t"
+   ]
+  ]
+ },
+ "3": {
+  "title": "分步画出 x(6−2t) 的波形",
+  "short": "画出 x(6−2t) 的波形",
+  "duration": "01:29",
+  "parts": [
+   [
+    0,
+    "压缩时间轴，画出 x(2t)"
+   ],
+   [
+    26,
+    "翻转波形，得到 x(−2t)"
+   ],
+   [
+    43,
+    "提取公因式，确定平移方向"
+   ],
+   [
+    62,
+    "向右平移 3 个单位"
+   ]
+  ]
+ }
+};
+const $=s=>document.querySelector(s), q=new URLSearchParams(location.search).get('q'), i=Object.keys(lessons).includes(q)?+q:1;
+const lesson=lessons[i], v=$('#movie'), start=$('#start'), rates=document.querySelectorAll('.tools button');
+$('#num').textContent='画图题 · 第 '+i+' 题'; $('#length').textContent='视频讲解 · '+lesson.duration;
+$('#title').textContent=lesson.title; document.title='第'+i+'题 '+lesson.title+' · 信号与系统';
+let pendingTime=null;
+v.controls=false;v.poster=i+'.jpg';v.src=i+'.mp4';$('#direct').href=v.src;
+v.addEventListener('loadedmetadata',()=>{if(pendingTime!==null){v.currentTime=pendingTime;pendingTime=null}});
+const play=()=>{v.controls=true;start.hidden=true;v.play().catch(e=>{if(e.name==='NotAllowedError')start.hidden=false;else if(e.name!=='AbortError')$('#err').hidden=false})};
+start.onclick=play;v.onplay=()=>{v.controls=true;start.hidden=true;$('#err').hidden=true}; v.onerror=()=>{start.hidden=true;$('#err').hidden=false};
+rates.forEach(btn=>{btn.onclick=()=>{v.defaultPlaybackRate=v.playbackRate=parseFloat(btn.textContent)}});
+const showRate=()=>rates.forEach(btn=>btn.setAttribute('aria-pressed',parseFloat(btn.textContent)===v.playbackRate?'true':'false'));
+v.onratechange=showRate;showRate();
+const format=t=>[Math.floor(t/60),t%60].map(x=>('0'+x).slice(-2)).join(':');
+const items=lesson.parts.map(([s,t])=>{
+ const b=document.createElement('button');b.className='seg';b.innerHTML='<span>'+format(s)+'</span><span>'+t+'</span>';
+ b.onclick=()=>{if(v.readyState>=1)v.currentTime=s;else pendingTime=s;play()};$('#segments').appendChild(b);return b;
+});
+function mark(){items.forEach((b,k)=>b.classList.toggle('current',v.currentTime>=lesson.parts[k][0]&&(!lesson.parts[k+1]||v.currentTime<lesson.parts[k+1][0])))}
+v.ontimeupdate=mark;mark();
+Object.entries(lessons).forEach(([key,l])=>{const a=document.createElement('a');a.href='?q='+key;a.innerHTML='<span>'+key+'</span>'+l.short;if(+key===i)a.setAttribute('aria-current','page');$('#chapters').appendChild(a)});
+</script>
+</body></html>
